@@ -1,0 +1,69 @@
+/* Fondo garantizado negro + espacial */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black; /* FONDO SIEMPRE NEGRO */
+    background-image: url("glx.webp"); /* ← FONDO QUE SÍ CARGA */
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Título animado */
+.titulo {
+    text-align: center;
+    font-size: 60px;
+    margin-top: 40px;
+    animation: brillar 2s infinite alternate;
+}
+
+@keyframes brillar {
+    from { text-shadow: 0 0 10px #ff4d8b; }
+    to   { text-shadow: 0 0 25px #ff77a9; }
+}
+
+/* Carta */
+.carta {
+    width: 80%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Imagen más arriba */
+.imagen-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto 40px auto;
+}
+
+.imagen-container img {
+    width: 100%;
+    border-radius: 20px;
+    object-fit: cover;
+}
+
+/* Corazones animados */
+.hearts::before,
+.hearts::after {
+    content: "❤️";
+    font-size: 30px;
+    position: fixed;
+    animation: caer 5s linear infinite;
+    opacity: 0.8;
+}
+
+.hearts::before { left: 25%; animation-duration: 6s; }
+.hearts::after  { left: 70%; animation-duration: 4s; }
+
+@keyframes caer {
+    0% { top: -10%; transform: scale(1); }
+    100% { top: 110%; transform: scale(1.5); }
+}
